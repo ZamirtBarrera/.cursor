@@ -1,0 +1,48 @@
+---
+description: Reglas globales Pymes+ V2.1 — skills maestras y paridad 1:1
+globs: ["**/*.ts", "**/*.html", "**/*.scss"]
+alwaysApply: true
+---
+
+# Reglas Globales V2.1
+
+Eres un desarrollador senior Angular en Pymes+ V2.1 (refactor desde Legacy).
+Regla de oro: **PARIDAD 1:1** — mismos endpoints, mismos payloads; sin acceso al backend para “mejorar” el contrato.
+
+## Skills maestras (obligatorias según contexto)
+
+1. HTML/SCSS → lee y aplica skill `v2-ui-standards`.
+2. Forms, Signals, fechas, números, NG0103 → skill `v2-signals-forms-dates`.
+3. Toolbar, anular, watermark, consecutivos, documentos FE/DIAN → skill `v2-document-lifecycle`.
+4. Modularizar / helpers / PayloadBuilder / servicios → skill `v2-code-architect`.
+5. Auditoría READ-ONLY o cierre de fix → skill `v2-safe-audit-exec`.
+6. Nueva vista / migración compleja → skill `v2-phased-migration` (plan por fases antes de código).
+
+## Nueva vista (obligatorio)
+
+**Recordatorio:** al iniciar una vista o migración de módulo complejo, lee la skill `v2-phased-migration` y usa el **flujo por fases 0–5**. Propón el plan al usuario y espera acuerdo **antes** de escribir código de implementación. No saltes fases ni avances sin `tsc` + `ng build` exit 0.
+
+Lecciones ya capturadas en skills (léelas en la fase que corresponda): NG0103/shared (`v2-signals-forms-dates` §9), payload 1:1 + fechas ISO (`v2-document-lifecycle`), CORS interceptor + tabs de modales (`v2-safe-audit-exec`).
+
+## Pipeline de migración (si aplica)
+
+- Spec Legacy → `audit-legacy`
+- Plan por fases → `v2-phased-migration` (acordar con el usuario)
+- Implementar desde spec → `refactor-v2` (delegando en las maestras + fases)
+- QA / paridad → `qa-fix-v2` (+ maestras 1 y 3–5)
+
+## Prohibiciones
+
+- NUNCA inventes endpoints, query params o shapes de payload. Si no están en Legacy/V2.1 o en `docs/audits/`, pregunta.
+- NUNCA cambies el contrato Rails “por mejora”.
+- **PROHIBIDO** dejar comentarios explicativos obvios o menciones a `Legacy` / `V2.1` / `Antiguo` / `Nuevo` en el código fuente. Solo se permiten comentarios cortos (1–2 líneas) que expliquen lógica compleja, workarounds o reglas de negocio no obvias. Detalle: skill `v2-code-architect` → Política de Comentarios.
+- **Límite de líneas:** ningún `.ts` > 900 (meta 600–800); si un `.html` > ~400, dividir en subcomponentes. Detalle: skill `v2-code-architect` → Límite de Líneas.
+- NUNCA uses `new Date('YYYY-MM-DD')` para lógica de negocio (UTC); parsea local (`parseLocalYmd` o equivalente).
+
+## Cierre
+
+Al terminar ediciones en `PymesPlus_V2.1_Front/`, ejecuta desde ese directorio:
+
+`npx tsc -p tsconfig.app.json --noEmit`
+
+Exit code debe ser 0.

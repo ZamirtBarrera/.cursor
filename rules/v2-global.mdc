@@ -1,0 +1,10 @@
+---
+description: Compat — delega en v2-global-standards.mdc
+globs: []
+alwaysApply: false
+---
+
+# Deprecated
+
+Usar siempre `.cursor/rules/v2-global-standards.mdc` (alwaysApply).
+Este archivo se conserva solo como compatibilidad de nombre.
